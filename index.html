@@ -1970,6 +1970,723 @@ autosaveDraft = async function () {
   asBusy = true; try { await __as(); } finally { asBusy = false; }
 };
 </script>
+<!-- =====================================================================
+ TEMPEL SELURUH ISI FILE INI di file HTML Anda, TEPAT SEBELUM baris </body>
+ (sesudah </script> yang lama). Tidak ada kode lama yang dihapus/diubah.
+ ===================================================================== -->
+<style>
+.sg{--c:var(--accent);border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.sg-now{--c:var(--accent)}.sg-rel{--c:var(--yellow)}.sg-all{--c:var(--muted)}
+.sg-h{font-size:13px;font-weight:700;color:var(--c)}
+.sg-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.stat-grid.grouped{display:grid;grid-template-columns:1fr;gap:12px}
+.ruler{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.rl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:600}
+.rl-top .rl-sp{flex:1}
+.rl-pre{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:14px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.rl-pre:hover{border-color:var(--accent)}
+.rl-track{position:relative;height:28px;margin-top:8px}
+.rl-track:before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--border)}
+.rl-fill{position:absolute;top:12px;height:4px;border-radius:2px;background:var(--accent)}
+.rl-track input{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;padding:0;background:none;border:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.rl-track input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);cursor:pointer}
+.rl-track input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);cursor:pointer}
+.rl-track input::-webkit-slider-runnable-track,.rl-track input::-moz-range-track{background:none}
+.rl-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:2px}
+.ref-banner{padding:10px 14px;border-radius:10px;font-size:12.5px;margin-bottom:14px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent2)}
+.ch-row{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
+.ch-dot{width:12px;height:12px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.chip.sm{padding:6px 14px;font-size:12.5px}
+.ch-card{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--panel)}
+.ch-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ch-3 .stat-box{text-align:left}.ch-3 .b1{border-left:4px solid var(--muted)}.ch-3 .b2{border-left:4px solid #4da3ff}.ch-3 .b3{border-left:4px solid var(--accent)}
+@media(max-width:600px){.ch-3{grid-template-columns:1fr}}
+table.gridmark.ch-tbl th{white-space:normal;line-height:1.25;min-width:66px;max-width:120px;vertical-align:middle}
+table.gridmark.ch-tbl td{white-space:normal}table.gridmark.ch-tbl td.rowlabel{white-space:nowrap}
+/* ===== v3: tampilan lebih simpel & rapi ===== */
+.wrap{max-width:900px}
+.card{padding:18px 20px;border-radius:16px}
+.card h2{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);border-left:3px solid var(--accent);padding-left:9px;margin:0 0 14px}
+.zh{font-size:.78em;opacity:.5}
+body.zh-off .zh{display:none!important}
+.stat-grid{gap:8px 20px;margin-top:10px}
+.stat-box{background:transparent;border:0;border-radius:0;padding:4px 2px;text-align:left}
+.stat-box .val{font-size:24px;line-height:1.1;font-weight:700;color:var(--text)}
+.stat-box .lbl{font-size:11.5px;margin-top:3px;line-height:1.35}
+.stat-box.variant-refresh{border:0}.stat-box.variant-refresh .val{color:var(--text)}
+.sg{border:0;border-left:3px solid var(--c);border-radius:0;background:transparent;padding:2px 0 2px 14px}
+.sg-h{font-size:12px;letter-spacing:.2px}
+.sg-b{gap:8px 24px;margin-top:6px}
+.sg-now .val{color:var(--accent)}
+.stat-grid.grouped{gap:20px}
+.ch-3 .stat-box{background:var(--panel2);border-radius:10px;padding:10px 12px}
+#ladleLastRepair{background:var(--panel2)!important;border-radius:12px!important;padding:12px 14px!important}
+.menu-card{padding:16px 18px;border-radius:14px}
+.menu-card p{font-size:12.5px}
+.chip{padding:7px 14px}
+.ruler{background:transparent;border:0;padding:8px 0 0}
+.tabs{display:flex;gap:6px;background:var(--panel2);padding:4px;border-radius:12px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);padding:9px 8px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#241400}
+details.fb{margin-top:14px;border-top:1px dashed var(--border);padding-top:10px}
+details.fb>summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;outline:none}
+details.fb>summary::-webkit-details-marker{display:none}
+details.fb>summary::before{content:"▸ "}details.fb[open]>summary::before{content:"▾ "}
+.fb-on{background:var(--accent);color:#241400;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px}
+.filter-bar{margin-top:0;border-top:0;padding-top:0}
+#kFab{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:26px;padding:12px 18px;background:var(--accent);color:#241400;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;display:none}
+#kWin{position:fixed;right:18px;bottom:70px;width:440px;height:580px;max-width:calc(100vw - 20px);max-height:82vh;min-width:300px;min-height:160px;z-index:61;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.45);resize:both;overflow:hidden;transition:opacity .2s}
+#kWin.ghost{opacity:.55}#kWin.ghost:hover{opacity:1}
+#kWin.big{left:4vw!important;top:6vh!important;right:auto!important;bottom:auto!important;width:92vw!important;height:88vh!important;max-height:none}
+#kWin.min{height:auto!important;min-height:0;resize:none}#kWin.min .kbody,#kWin.min .ktabs{display:none}
+.khead{display:flex;align-items:center;gap:4px;padding:8px 10px;background:var(--panel2);cursor:move;user-select:none;touch-action:none;font-weight:700;font-size:13px}
+.khead span{flex:1}.khead button{border:0;background:none;color:var(--text);font-size:15px;cursor:pointer;padding:2px 7px}
+.ktabs{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--border)}
+.ktabs button{flex:1;border:0;border-radius:8px;padding:6px;background:none;color:var(--muted);font-weight:600;cursor:pointer}.ktabs button.on{background:var(--accent);color:#241400}
+.kbody{flex:1;overflow:auto;padding:10px 12px;font-size:12.5px}
+.kg{display:grid;grid-template-columns:1fr 110px;gap:6px 10px;align-items:center}
+.kg label{margin:0;font-size:12px}.kg input,#kMode{padding:6px 8px;font-size:13px}.kg input{text-align:right}
+.kg input.solved{background:color-mix(in srgb,var(--accent) 24%,transparent);border-color:var(--accent);font-weight:700}
+.kh{margin:12px 0 6px;font-weight:700;color:var(--accent2);font-size:12px}
+.kout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.kout div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--muted)}.kout b{display:block;font-size:17px;color:var(--text)}
+.kbody .ok{color:#3ecf8e}.kbody .bad{color:#ff7a59}.kbody p{margin:8px 0}
+table.kt{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table.kt td{padding:5px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+@media(max-width:600px){#kWin{left:6px!important;right:6px!important;bottom:6px!important;top:auto!important;width:auto!important}#kFab{bottom:80px}}
+</style>
+
+<script>
+/* ============ PATCH v2: stat terpisah, ruler tanggal, password sesi, cicil refractory, grafik ============ */
+const $ = id => document.getElementById(id);
+const RULER_MIN = new Date(2025, 0, 1);   // <- awal rentang slider tanggal (ubah bila data Anda lebih lama)
+const DAY_MS = 86400000;
+
+/* ---------- 1. Statistik dipisah per kelompok (ID elemen tetap sama, jadi fungsi lama tetap jalan) ---------- */
+function sgGroup(cls, title, zh, boxes) {
+  return '<div class="sg ' + cls + '"><div class="sg-h">' + title + '<span class="zh">' + zh + '</span></div><div class="sg-b">' +
+    boxes.map(b => '<div class="stat-box"><div class="val" id="' + b[0] + '">-</div><div class="lbl">' + b[1] + '<span class="zh">' + b[2] + '</span></div></div>').join('') +
+    '</div></div>';
+}
+const G_NOW = (t, z) => [t, z];
+function buildGroupedStats() {
+  const conf = {
+    ladleRefractoryStats: [
+      ['sg-now', '① Kondisi Saat Ini', '当前状态（自上次更换）', [['lr_usageSinceLast', 'Pemakaian sejak terakhir ganti', '上次更换后的使用次数'], ['lr_usagePrevCycle', 'Pemakaian di cycle sebelum diganti', '更换前一周期的使用次数'], ['lr_lastLot', 'LOT terakhir ganti', '最后更换批号(LOT)']]],
+      ['sg-rel', '② Sejak Relining Total Terakhir', '自上次整体翻新以来', [['lr_totalChangesSinceRelining', 'Total pergantian', '更换总次数'], ['lr_avgUsageSinceRelining', 'Rata-rata pemakaian / ganti', '平均使用次数/更换']]],
+      ['sg-all', '③ Keseluruhan (sejak awal data)', '全部（自数据开始）', [['lr_totalChanges', 'Total pergantian', '更换总次数'], ['lr_avgUsage', 'Rata-rata pemakaian / ganti', '平均使用次数/更换']]]
+    ],
+    globalRefractoryStats: [
+      ['sg-now', '① Terakhir Diganti', '最近一次更换', [['g_lastLot', 'LOT terakhir ganti (semua ladle)', '最后批号(LOT)（所有钢包）']]],
+      ['sg-rel', '② Sejak Relining Total Terakhir (per ladle)', '自上次整体翻新以来', [['g_totalChangesSinceRelining', 'Total pergantian (semua ladle)', '更换总次数'], ['g_avgUsageSinceRelining', 'Rata-rata pemakaian / ganti', '平均使用次数/更换']]],
+      ['sg-all', '③ Keseluruhan (sejak awal data)', '全部（自数据开始）', [['g_totalChanges', 'Total pergantian (semua ladle)', '更换总次数'], ['g_avgUsage', 'Rata-rata pemakaian / ganti', '平均使用次数/更换']]]
+    ],
+    electrodeStats: [
+      ['sg-now', '① Kondisi Saat Ini', '当前状态（自上次更换）', [['e_usageSinceLast', 'Pemakaian sejak terakhir ganti', '上次更换后的使用次数'], ['e_usagePrevCycle', 'Pemakaian di cycle sebelum diganti', '更换前一周期的使用次数'], ['e_lastLot', 'LOT terakhir ganti', '最后更换批号(LOT)']]],
+      ['sg-all', '② Keseluruhan (mengikuti filter)', '全部（按筛选）', [['e_totalChanges', 'Total pergantian', '更换总次数'], ['e_avgUsage', 'Rata-rata pemakaian / ganti', '平均使用次数/更换']]]
+    ]
+  };
+  for (const id in conf) {
+    const el = $(id); if (!el) continue;
+    el.classList.add('grouped');
+    el.innerHTML = conf[id].map(g => sgGroup(g[0], g[1], g[2], g[3])).join('');
+  }
+}
+
+/* ---------- 2. Ruler (slider rentang) untuk filter tanggal ---------- */
+const isoD = d => { const p = n => (n < 10 ? '0' + n : n); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const fmtD = d => d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+function makeRuler(p) {
+  const s = $(p + 'filterStart'), e = $(p + 'filterEnd');
+  if (!s || !e || s.dataset.ruler) return;
+  s.dataset.ruler = 1;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const total = Math.max(1, Math.round((today - RULER_MIN) / DAY_MS));
+  const host = document.createElement('div'); host.className = 'ruler';
+  host.innerHTML = '<div class="rl-top"><span>📅</span><span class="rl-a"></span><span>→</span><span class="rl-b"></span><span class="rl-sp"></span>' +
+    '<button type="button" class="rl-pre" data-d="30">30 hari</button><button type="button" class="rl-pre" data-d="90">90 hari</button>' +
+    '<button type="button" class="rl-pre" data-d="365">1 tahun</button><button type="button" class="rl-pre" data-d="0">Semua</button></div>' +
+    '<div class="rl-track"><div class="rl-fill"></div><input type="range" class="rl-min" min="0" max="' + total + '" value="0"><input type="range" class="rl-max" min="0" max="' + total + '" value="' + total + '"></div>' +
+    '<div class="rl-scale"><span>' + fmtD(RULER_MIN) + '</span><span>Hari ini</span></div>';
+  const grid = s.closest('.grid'); grid.parentNode.insertBefore(host, grid.nextSibling);
+  const mn = host.querySelector('.rl-min'), mx = host.querySelector('.rl-max'), fill = host.querySelector('.rl-fill');
+  const la = host.querySelector('.rl-a'), lb = host.querySelector('.rl-b');
+  const dAt = i => new Date(RULER_MIN.getTime() + i * DAY_MS);
+  let t = null;
+  function paint() {
+    const a = +mn.value, b = +mx.value;
+    fill.style.left = (a / total * 100) + '%'; fill.style.width = ((b - a) / total * 100) + '%';
+    la.textContent = a === 0 ? 'Awal data' : fmtD(dAt(a)); lb.textContent = b === total ? 'Hari ini' : fmtD(dAt(b));
+  }
+  function push() {
+    s.value = +mn.value === 0 ? '' : isoD(dAt(+mn.value));
+    e.value = +mx.value === total ? '' : isoD(dAt(+mx.value));
+    paint(); clearTimeout(t);
+    t = setTimeout(() => s.dispatchEvent(new Event('change', { bubbles: true })), 350);
+  }
+  mn.addEventListener('input', () => { if (+mn.value > +mx.value) mn.value = mx.value; push(); });
+  mx.addEventListener('input', () => { if (+mx.value < +mn.value) mx.value = mn.value; push(); });
+  host.querySelectorAll('.rl-pre').forEach(b => b.onclick = () => {
+    const d = +b.dataset.d; mn.value = d ? Math.max(0, total - d) : 0; mx.value = total; push();
+  });
+  function sync() {
+    const idx = v => Math.min(total, Math.max(0, Math.round((new Date(v + 'T00:00:00') - RULER_MIN) / DAY_MS)));
+    mn.value = s.value ? idx(s.value) : 0; mx.value = e.value ? idx(e.value) : total; paint();
+  }
+  s.addEventListener('change', sync); e.addEventListener('change', sync);
+  paint();
+}
+
+/* ---------- 3. Password sesi (tidak minta ulang selama masih di panel input) ---------- */
+let refAuthed = false, editUnlocked = false;
+const __render = render;
+render = function (id, isBack) {
+  if (id !== 'lf-form') editUnlocked = false;
+  if (id === 'refractory-password' && refAuthed) {
+    if (isBack) { history.pop(); id = 'menu'; }
+    else { history[history.length - 1] = 'refractory-form'; resetRefractoryForm(); id = 'refractory-form'; }
+  }
+  if (id === 'refractory-form') refAuthed = true; else if (id !== 'refractory-password') refAuthed = false;
+  if (id === 'chart') {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $('screen-chart').classList.add('active');
+    $('btnBack').style.display = 'flex';
+    $('screenTitle').textContent = 'Grafik Pemakaian / 使用次数图表';
+    $('screenSub').textContent = 'Naik/turun pemakaian per ladle, refractory & elektrode';
+    chRefresh();
+    return;
+  }
+  __render(id, isBack);
+};
+const __askPwd = askEditPasswordConfirm;
+askEditPasswordConfirm = function (lot) {
+  if (editUnlocked) return Promise.resolve(true);
+  return __askPwd(lot).then(ok => { if (ok) editUnlocked = true; return ok; });
+};
+
+/* ---------- 4. Input perbaikan: bisa dicicil & diedit ulang ---------- */
+let refLoadedKey = '', refExisting = false, refTimer = null;
+const REF_TYPES = ['Permeable Brick', 'Permeable Seat', 'Slag Relining', 'Side Wall Relining', 'Bottom Relining', 'Relining Total'];
+function normType(d) {
+  let s = String(d).trim().toLowerCase().replace(/^pergantian\s+/, '');
+  if (s === 'permeable seat brick') s = 'permeable seat';
+  return REF_TYPES.find(t => t.toLowerCase() === s) || null;
+}
+function refKey() { return [val('r_lastLot').trim(), selectedJenis, selectedJenis === 'Refractory' ? val('r_ladleNo').trim() : ''].join('|'); }
+function showRefBanner(mode, tgl) {
+  let b = $('refBanner');
+  if (!b) { b = document.createElement('div'); b.id = 'refBanner'; b.className = 'ref-banner'; const f = $('screen-refractory-form'); f.insertBefore(b, f.firstChild); }
+  const msg = {
+    new: '🆕 Data baru. Boleh diisi sebagian dulu lalu simpan — lanjutkan nanti dengan mengetik No LOT (dan No Ladle) yang sama, data akan muncul otomatis.',
+    found: '✏️ Data tersimpan ditemukan' + (tgl ? ' (tanggal ' + tgl + ')' : '') + '. Lengkapi / ubah lalu simpan — akan ada konfirmasi sebelum menimpa.',
+    saved: '✅ Tersimpan. Masih bisa diedit lagi, atau tekan "Input Baru" untuk perbaikan lain.'
+  }[mode];
+  b.style.display = msg ? 'block' : 'none'; b.textContent = msg || '';
+}
+function clearRefDetails() {
+  selectedElectrodes = []; selectedRefractoryTypes = [];
+  document.querySelectorAll('.elec-chip,.refr-chip').forEach(c => c.classList.remove('selected'));
+  setVal('r_note', ''); setVal('r_noteKhusus', '');
+}
+function applyRefDetails(details) {
+  clearRefDetails();
+  (details || []).forEach(d => {
+    if (selectedJenis === 'Elektrode') { const x = String(d).trim().toUpperCase(); if (['A', 'B', 'C'].includes(x)) toggleElectrode(x); }
+    else { const t = normType(d); if (t) toggleRefractoryType(t); }
+  });
+}
+function scheduleRefLookup() { clearTimeout(refTimer); refTimer = setTimeout(refLookup, 600); }
+async function refLookup() {
+  const lot = val('r_lastLot').trim(); if (!lot || !selectedJenis) return;
+  const ladle = val('r_ladleNo').trim(); if (selectedJenis === 'Refractory' && !ladle) return;
+  const key = refKey(); if (key === refLoadedKey) return;
+  const res = await apiGet('getRefractoryEntry', { lot, jenis: selectedJenis, ladle });
+  if (!res || res.error || refKey() !== key) return;
+  refLoadedKey = key;
+  if (res.found) {
+    setVal('r_tanggal', res.tanggal || val('r_tanggal')); applyRefDetails(res.details);
+    setVal('r_note', res.note); setVal('r_noteKhusus', res.noteKhusus);
+    refExisting = true; showRefBanner('found', res.tanggal);
+  } else {
+    if (refExisting) clearRefDetails();
+    refExisting = false; showRefBanner('new');
+  }
+}
+['r_lastLot', 'r_ladleNo'].forEach(id => $(id).addEventListener('input', scheduleRefLookup));
+const __sj = selectJenis;
+selectJenis = function (j) { __sj(j); refLoadedKey = ''; scheduleRefLookup(); };
+const __rr = resetRefractoryForm;
+resetRefractoryForm = function () { __rr(); refLoadedKey = ''; refExisting = false; showRefBanner(''); };
+submitRefractoryForm = async function () {
+  if (!selectedJenis) { toast('Pilih jenis perbaikan', 'err'); return; }
+  const lot = val('r_lastLot').trim(); if (!lot) { toast('Isi No LOT terakhir', 'err'); return; }
+  let details = [], ladleNo = '';
+  if (selectedJenis === 'Elektrode') details = selectedElectrodes.slice();
+  else { ladleNo = val('r_ladleNo').trim(); if (!ladleNo) { toast('Isi No Ladle', 'err'); return; } details = selectedRefractoryTypes.slice(); }
+  if (refLoadedKey !== refKey()) await refLookup();           // pastikan data lama sudah dicek dulu
+  if (refExisting && !confirm('Data LOT ' + lot + (ladleNo ? ' / Ladle ' + ladleNo : '') + ' sudah tersimpan.\n\nYakin ingin mengganti dengan isian saat ini?')) return;
+  const res = await apiPost({ action: 'saveRefractory', replace: true, tanggal: val('r_tanggal'), lastLot: lot, jenis: selectedJenis, details, ladleNo, note: val('r_note'), noteKhusus: val('r_noteKhusus') });
+  if (res && res.ok) {
+    refLoadedKey = refKey(); refExisting = true; showRefBanner('saved');
+    toast(details.length ? 'Perbaikan tersimpan' : 'Tersimpan (belum ada item dipilih)', 'ok');
+  } else if (res && res.error) toast('Error: ' + res.error, 'err');
+};
+(function () {
+  const row = document.querySelector('#screen-refractory-form .btn-row'); if (!row) return;
+  row.querySelector('.btn-primary').textContent = 'Simpan / Update Laporan';
+  const b = document.createElement('button'); b.className = 'btn btn-secondary'; b.type = 'button'; b.textContent = 'Input Baru';
+  b.onclick = () => resetRefractoryForm(); row.appendChild(b);
+})();
+
+/* ---------- 5. Panel Grafik Pemakaian ---------- */
+document.querySelector('.wrap').insertAdjacentHTML('beforeend',
+  '<section class="screen" id="screen-chart">' +
+  '<div class="card"><h2>1. Pilih Data <span class="zh" style="display:inline">选择数据</span></h2>' +
+  '<label>Nomor Ladle (boleh lebih dari 1)</label><div class="chip-row" id="ch_ladles"></div>' +
+  '<label style="margin-top:12px">Jenis Pergantian Refractory (boleh lebih dari 1)</label><div class="chip-row" id="ch_mats"></div>' +
+  '<label style="margin-top:12px">Elektrode (boleh lebih dari 1)</label><div class="chip-row" id="ch_elecs"></div>' +
+  '<p class="note-hint">Grafik refractory muncul jika Ladle <b>dan</b> Jenis dipilih. Angka di titik = jumlah pemakaian LF sebelum pergantian itu. Garis tegak = awal "brick baru" (dibaca dari Note Khusus).</p></div>' +
+  '<div class="card"><h2>2. Rentang Tanggal <span class="zh" style="display:inline">日期范围</span></h2><div class="grid cols2">' +
+  '<div class="field"><label>Dari Tanggal</label><input type="date" id="ch_filterStart"></div>' +
+  '<div class="field"><label>Sampai Tanggal</label><input type="date" id="ch_filterEnd"></div></div></div>' +
+  '<div class="card"><h2>Grafik</h2><div class="btn-row" style="margin:0 0 8px"><button type="button" class="btn btn-secondary" style="flex:0 0 auto;min-width:0" onclick="chExportPDF()">⬇ Export PDF</button></div>' +
+  '<div class="chip-row" id="ch_opts" style="margin:0 0 8px"></div>' +
+  '<div class="note-hint" id="ch_status"></div>' +
+  '<div style="position:relative;height:380px;margin-top:8px"><canvas id="ch_canvas"></canvas></div><div id="ch_summary" style="margin-top:14px"></div></div></section>');
+document.querySelector('#screen-menu .menu-grid').insertAdjacentHTML('beforeend',
+  '<div class="menu-card" onclick="showScreen(\'chart\')"><div class="icon">📈</div><div><h3>Grafik Pemakaian<span class="zh">使用次数图表</span></h3><p>Lihat tren pemakaian naik/turun per ladle, refractory & elektrode<span class="zh">查看各钢包、耐火材料与电极的使用趋势</span></p></div></div>');
+
+const chSel = { ladles: [], mats: [], elecs: [] };
+function chChips(host, key, items, label) {
+  const row = $(host);
+  items.forEach(v => {
+    const c = document.createElement('div'); c.className = 'chip sm'; c.textContent = label ? label(v) : v;
+    c.onclick = () => { const a = chSel[key], i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); c.classList.toggle('selected'); chSchedule(); };
+    row.appendChild(c);
+  });
+}
+chChips('ch_ladles', 'ladles', [1, 2, 3, 4, 5, 6, 7, 8].map(String));
+chChips('ch_mats', 'mats', REF_TYPES);
+chChips('ch_elecs', 'elecs', ['A', 'B', 'C'], v => 'Elektrode ' + v);
+let chTimer = null, chObj = null, chLast = null;
+[['nums', 'Angka callout'], ['brick', 'Penanda brick baru'], ['trend', 'Garis tren']].forEach(([k, t]) => {
+  const c = document.createElement('div'); c.className = 'chip sm selected'; c.textContent = t;
+  c.onclick = () => { chOpt[k] = !chOpt[k]; c.classList.toggle('selected'); if (chLast) chDraw(chLast.series); };
+  $('ch_opts').appendChild(c);
+});
+function chSchedule() { clearTimeout(chTimer); chTimer = setTimeout(chRefresh, 400); }
+['ch_filterStart', 'ch_filterEnd'].forEach(id => $(id).addEventListener('change', chSchedule));
+const CH_COL = ['#fd7b41', '#4da3ff', '#3ecf8e', '#ffc94d', '#c77dff', '#ff5d8f', '#2ec4b6', '#a0a4a8', '#e07a5f', '#81b29a', '#f2cc8f', '#6d6875'];
+function chLoadScript(src, test) {
+  if (test()) return Promise.resolve();
+  return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+}
+const chLoadLib = () => chLoadScript('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', () => window.Chart);
+const chLoadPdf = () => chLoadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', () => window.jspdf);
+function chClear() { if (chObj) { chObj.destroy(); chObj = null; } $('ch_summary').innerHTML = ''; }
+
+/* --- plugin: angka callout + penanda brick baru (posisi menyesuaikan agar tidak bertumpuk) --- */
+const chOpt = { nums: true, brick: true, trend: true };
+const chBg = { id: 'chBg', beforeDraw(c, a, o) { c.ctx.save(); c.ctx.fillStyle = (o && o.color) || '#fff'; c.ctx.fillRect(0, 0, c.width, c.height); c.ctx.restore(); } };
+const chCallouts = {
+  id: 'chCallouts',
+  afterDatasetsDraw(chart, args, o) {
+    o = o || {};
+    const nums = o.nums !== false, brick = o.brick !== false, fs = o.fs || 11, tc = o.tc || '#fff', bg = o.bg || '#222';
+    const ctx = chart.ctx, a = chart.chartArea, placed = [], pts = [];
+    const hit = (p, q) => p.x < q.x + q.w && p.x + p.w > q.x && p.y < q.y + q.h && p.y + p.h > q.y;
+    chart.data.datasets.forEach((ds, di) => {
+      if (ds.isTrend || !chart.isDatasetVisible(di)) return;
+      chart.getDatasetMeta(di).data.forEach((el, i) => {
+        const d = ds.data[i];
+        pts.push({ x: el.x, y: el.y, v: d.y, nb: d.nb, col: ds.col, ladle: ds.ladle });
+        placed.push({ x: el.x - 7, y: el.y - 7, w: 14, h: 14 });
+      });
+    });
+    const place = (p, w, h, cands) => {
+      for (const [dx, dy] of cands) {
+        const b = { x: Math.min(a.right - w, Math.max(a.left, p.x + dx - w / 2)), y: Math.min(a.bottom - h, Math.max(a.top, p.y + dy - h / 2)), w, h };
+        if (!placed.some(q => hit(b, q))) { placed.push(b); return b; }
+      }
+      const b = { x: Math.min(a.right - w, Math.max(a.left, p.x - w / 2)), y: Math.max(a.top, p.y - 22 - h / 2), w, h }; placed.push(b); return b;
+    };
+    const leader = (p, b) => {
+      const lx = Math.max(b.x, Math.min(p.x, b.x + b.w)), ly = Math.max(b.y, Math.min(p.y, b.y + b.h));
+      ctx.strokeStyle = p.col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(lx, ly); ctx.stroke();
+    };
+    const box = b => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(b.x, b.y, b.w, b.h, 4); else ctx.rect(b.x, b.y, b.w, b.h); };
+    ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = 'bold ' + fs + 'px sans-serif';
+    if (brick) pts.filter(p => p.nb).forEach(p => {
+      const txt = '◆ Brick baru L' + p.ladle, w = ctx.measureText(txt).width + 12, h = fs + 8;
+      const b = place(p, w, h, [[0, -46], [0, 46], [52, -30], [-52, -30], [52, 30], [-52, 30], [0, -68], [0, 68], [74, 0], [-74, 0]]);
+      leader(p, b); box(b); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = p.col; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = tc; ctx.fillText(txt, b.x + b.w / 2, b.y + b.h / 2 + 0.5);
+    });
+    if (nums) pts.forEach(p => {
+      const txt = String(p.v), w = ctx.measureText(txt).width + 10, h = fs + 5;
+      const b = place(p, w, h, [[0, -20], [0, 20], [24, -12], [-24, -12], [24, 12], [-24, 12], [0, -36], [0, 36], [40, 0], [-40, 0], [30, -30], [-30, -30], [30, 30], [-30, 30]]);
+      leader(p, b); box(b); ctx.fillStyle = p.col; ctx.fill(); ctx.fillStyle = '#111'; ctx.fillText(txt, b.x + b.w / 2, b.y + b.h / 2 + 0.5);
+    });
+    ctx.restore();
+  }
+};
+
+/* --- sumbu X: nomor LOT + tanggal (interpolasi dari titik data yang ada) --- */
+function chDateMap(pairs) {
+  const m = {}; pairs.forEach(([l, d]) => { const t = Date.parse(d); if (!isNaN(t)) m[l] = t; });
+  const ls = Object.keys(m).map(Number).sort((x, y) => x - y);
+  return v => {
+    if (!ls.length || v < ls[0] || v > ls[ls.length - 1]) return '';
+    let i = 0; while (i < ls.length - 1 && ls[i + 1] < v) i++;
+    const a = ls[i], b = ls[Math.min(i + 1, ls.length - 1)];
+    const t = a === b ? m[a] : m[a] + (m[b] - m[a]) * (v - a) / (b - a), d = new Date(t), p = n => (n < 10 ? '0' + n : n);
+    return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + String(d.getUTCFullYear()).slice(2);
+  };
+}
+const chAvg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 100) / 100 : null;
+const chF = v => (v === null || v === undefined || v === '') ? '-' : v;
+function fmtDM(s) { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? m[3] + '/' + m[2] + '/' + m[1].slice(2) : (s || ''); }
+
+function chPrepare(series) {
+  const ds = [], items = [], lotDates = [], nbMap = {}; let any = false;
+  series.forEach((sr, i) => {
+    const col = CH_COL[i % CH_COL.length], pts = sr.points, n = pts.length, nb = sr.nb;
+    pts.forEach(p => lotDates.push([p.lot, p.date]));
+    if (nb) { lotDates.push([nb.lot, nb.date]); const k = sr.ladle + '|' + nb.lot; if (!nbMap[k]) nbMap[k] = { lot: nb.lot, col, label: 'L' + sr.ladle }; }
+    if (nb && !pts.some(p => p.nb)) { const c = pts.filter(p => p.lot <= nb.lot); if (c.length) c[c.length - 1].nb = true; }
+    if (n) any = true;
+    ds.push({ label: sr.name, col, ladle: sr.ladle, data: pts.map(p => ({ x: p.lot, y: p.value, date: p.date, nb: p.nb })), borderColor: col, backgroundColor: col, tension: .25, borderWidth: 2,
+      pointRadius: c => (c.raw && c.raw.nb ? 9 : 4), pointStyle: c => (c.raw && c.raw.nb ? 'rectRot' : 'circle') });
+    const ys = pts.map(p => p.value), bef = nb ? pts.filter(p => p.lot <= nb.lot).map(p => p.value) : [], aft = nb ? pts.filter(p => p.lot > nb.lot).map(p => p.value) : [];
+    const it = { name: sr.name, col, nbNA: !!sr.nbNA, n, avg: chAvg(ys), nb: nb ? { lot: nb.lot, date: fmtDM(nb.date) } : null, nBef: bef.length, avgBef: chAvg(bef), nAft: aft.length, avgAft: chAvg(aft), current: sr.current, trendWord: 'n/a', info: '' };
+    it.delta = (it.avgBef && it.avgAft !== null) ? (it.avgAft - it.avgBef) / it.avgBef * 100 : null;
+    let info = n ? '' : 'belum ada pergantian ≥ 2 kali di rentang ini';
+    if (n >= 3) {
+      let sx = 0, sy = 0, sxy = 0, sxx = 0;
+      ys.forEach((y, x) => { sx += x; sy += y; sxy += x * y; sxx += x * x; });
+      const b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n, avg = sy / n, rel = avg ? b * (n - 1) / avg : 0;
+      it.trendWord = Math.abs(rel) < 0.05 ? 'stabil' : (b > 0 ? 'naik' : 'turun');
+      info = 'tren <b>' + (it.trendWord === 'stabil' ? '▬ stabil' : b > 0 ? '▲ naik' : '▼ turun') + '</b> (' + (b >= 0 ? '+' : '') + (Math.round(b * 100) / 100) + ' per pergantian)';
+      ds.push({ label: sr.name + ' (tren)', isTrend: true, data: [{ x: pts[0].lot, y: a }, { x: pts[n - 1].lot, y: a + b * (n - 1) }], borderColor: col, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 });
+    } else if (n) info = 'tren butuh ≥ 3 titik';
+    if (sr.current !== '' && sr.current !== undefined) info += (info ? ' · ' : '') + 'saat ini: <b>' + sr.current + '</b> kali sejak ganti terakhir';
+    it.info = info; items.push(it);
+  });
+  return { ds, items, any, lotDates, nbs: Object.values(nbMap) };
+}
+
+function chMake(cv, prep, pdf) {
+  const dark = document.body.getAttribute('data-theme') !== 'light';
+  const tc = dark ? '#f2f1ef' : '#222', gc = dark ? '#4a4f54' : '#ddd', bg = dark ? '#202325' : '#fff';
+  const dm = chDateMap(prep.lotDates);
+  const xs = []; prep.ds.forEach(d => d.data.forEach(p => xs.push(p.x)));
+  const width = pdf ? 1400 : ((cv.parentNode && cv.parentNode.clientWidth) || 900);
+  const maxTicks = Math.max(4, Math.floor(width / 62)), rng = Math.max(...xs) - Math.min(...xs) + 24;
+  const step = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(s => Math.ceil(rng / s) <= maxTicks) || 1000;
+  const xmin = Math.floor((Math.min(...xs) - 12) / step) * step, xmax = Math.ceil((Math.max(...xs) + 12) / step) * step;
+  const fs = pdf ? 13 : 11;
+  const opts = {
+    responsive: !pdf, maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: true },
+    layout: { padding: { top: 20, right: 18 } },
+    scales: {
+      x: { type: 'linear', min: xmin, max: xmax, title: { display: true, text: 'No LOT saat pergantian (tanggal di bawah angka)', color: tc, font: { size: fs } },
+        ticks: { color: tc, precision: 0, stepSize: step, autoSkip: false, maxRotation: 0, font: { size: fs }, callback: v => { const d = dm(v); return d ? [String(v), d] : String(v); } }, grid: { color: gc } },
+      y: { beginAtZero: true, grace: '8%', title: { display: true, text: 'Pemakaian sebelum diganti (kali)', color: tc, font: { size: fs } }, ticks: { color: tc, precision: 0, font: { size: fs } }, grid: { color: gc } }
+    },
+    plugins: {
+      chCallouts: { nums: chOpt.nums, brick: chOpt.brick, fs, tc, bg },
+      legend: { labels: { color: tc, font: { size: fs }, filter: i => !/\(tren\)$/.test(i.text) } },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y + ' kali · LOT ' + c.parsed.x + (c.raw.date ? ' · ' + c.raw.date : '') + (c.raw.nb ? ' · brick baru mulai setelah ini' : '') } }
+    }
+  };
+  if (pdf) { opts.animation = false; opts.devicePixelRatio = 1; opts.plugins.chBg = { color: bg }; }
+  const ds = prep.ds.filter(d => !d.isTrend || chOpt.trend);
+  return new Chart(cv, { type: 'line', data: { datasets: ds }, options: opts, plugins: pdf ? [chBg, chCallouts] : [chCallouts] });
+}
+
+async function chRefresh() {
+  const L = chSel.ladles, M = chSel.mats, E = chSel.elecs, st = $('ch_status');
+  const wantRef = L.length && M.length;
+  if (!wantRef && !E.length) { chClear(); chLast = null; st.textContent = 'Pilih Ladle + Jenis Pergantian, dan/atau Elektrode untuk menampilkan grafik.'; return; }
+  st.textContent = 'Memuat data...';
+  const params = { ladles: wantRef ? L.join(',') : '', materials: wantRef ? M.join(',') : '', electrodes: E.join(',') };
+  if (val('ch_filterStart')) params.startDate = val('ch_filterStart');
+  if (val('ch_filterEnd')) params.endDate = val('ch_filterEnd');
+  const res = await apiGet('getChartData', params);
+  if (!res) { st.textContent = ''; return; }
+  if (res.error) { st.textContent = 'Error: ' + res.error; return; }
+  try { await chLoadLib(); } catch (e) { st.textContent = 'Gagal memuat Chart.js (butuh koneksi internet).'; return; }
+  chDraw(res.series);
+}
+
+const CH_HEAD = ['Ladle / Data', 'Jumlah Siklus (Total)', 'Rata-rata Total', 'Jumlah Siklus Sebelum Brick Baru', 'Rata-rata Sebelum Brick Baru', 'Jumlah Siklus Sesudah Brick Baru', 'Rata-rata Sesudah Brick Baru', 'Perubahan (Sesudah vs Sebelum)', 'Brick Baru Mulai', 'Tren'];
+function chRows(items) {
+  return items.map(it => [it.name, it.n, chF(it.avg), it.nb ? it.nBef : '-', it.nb ? chF(it.avgBef) : '-', it.nb ? it.nAft : '-', it.nb ? chF(it.avgAft) : '-',
+    it.delta === null ? '-' : (it.delta >= 0 ? '+' : '') + (Math.round(it.delta * 10) / 10) + '%', it.nb ? 'LOT ' + it.nb.lot + (it.nb.date ? ' (' + it.nb.date + ')' : '') : '-', it.trendWord]);
+}
+const __chRows = chRows;
+chRows = function (items) {
+  const r = __chRows(items);
+  r.forEach((row, i) => { if (items[i].nbNA) { row[3] = row[4] = row[5] = row[6] = row[7] = 'n/a'; row[8] = 'tidak berlaku'; } });
+  return r;
+};
+function chBox(cls, title, val, sub) {
+  return '<div class="stat-box ' + cls + '"><div class="lbl" style="margin:0 0 4px;font-weight:600">' + title + '</div><div class="val">' + val + '</div><div class="lbl">' + sub + '</div></div>';
+}
+function chDraw(series) {
+  chClear(); chLast = { series };
+  const prep = chPrepare(series);
+  $('ch_status').textContent = prep.any ? '' : 'Tidak ada data pergantian (minimal 2 kali) pada pilihan/rentang tanggal ini.';
+  let html = prep.items.map(it =>
+    '<div class="ch-card"><div class="ch-row" style="margin:0"><span class="ch-dot" style="background:' + it.col + '"></span><div><b>' + escapeHtml(it.name) + '</b><br><span style="color:var(--muted)">' + (it.info || '-') + '</span></div></div>' +
+    '<div class="ch-3">' + chBox('b1', 'Rata-rata TOTAL', chF(it.avg), it.n + ' siklus') +
+    chBox('b2', 'SEBELUM brick baru', it.nb ? chF(it.avgBef) : '-', it.nb ? it.nBef + ' siklus (s/d LOT ' + it.nb.lot + ')' : (it.nbNA ? 'tidak berlaku (desain brick sama)' : 'belum ada penanda "brick baru"')) +
+    chBox('b3', 'SESUDAH brick baru', it.nb ? chF(it.avgAft) : '-', it.nb ? it.nAft + ' siklus' + (it.delta === null ? '' : ' · ' + (it.delta >= 0 ? '+' : '') + (Math.round(it.delta * 10) / 10) + '%') : (it.nbNA ? 'tidak berlaku' : '-')) + '</div></div>').join('');
+  html += '<div class="card" style="margin:0"><h2>Perbandingan Rata-rata Pemakaian</h2><p class="note-hint" style="margin:0 0 10px"><b>Siklus</b> = satu masa pemakaian dari satu pergantian sampai pergantian berikutnya; angkanya = berapa kali ladle dipakai LF dalam masa itu. <b>Sebelum brick baru</b> = siklus yang memakai brick lama (berakhir pada/sebelum LOT brick baru). <b>Sesudah brick baru</b> = siklus yang memakai brick baru.</p><div class="table-scroll"><table class="gridmark ch-tbl"><thead><tr>' + CH_HEAD.map(h => '<th>' + h + '</th>').join('') +
+    '</tr></thead><tbody>' + chRows(prep.items).map(r => '<tr>' + r.map((c, i) => i === 0 ? '<td class="rowlabel">' + escapeHtml(c) + '</td>' : '<td>' + escapeHtml(c) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div><p class="note-hint">SEBELUM = siklus yang berakhir pada/ sebelum pergantian brick baru. SESUDAH = siklus berikutnya (memakai brick baru). Mengikuti rentang tanggal yang dipilih.</p></div>';
+  $('ch_summary').innerHTML = html;
+  if (prep.any) chObj = chMake($('ch_canvas'), prep, false);
+}
+
+/* --- Export PDF (mengikuti mode gelap/terang yang sedang aktif) --- */
+async function chExportPDF() {
+  if (!chLast || !chLast.series.length) { toast('Tampilkan grafik dulu', 'err'); return; }
+  const prep = chPrepare(chLast.series); if (!prep.any) { toast('Belum ada data untuk diexport', 'err'); return; }
+  try { await Promise.all([chLoadLib(), chLoadPdf()]); } catch (e) { toast('Gagal memuat library PDF (butuh internet)', 'err'); return; }
+  const dark = document.body.getAttribute('data-theme') !== 'light';
+  const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 720;
+  cv.style.cssText = 'position:fixed;left:-9999px;top:0;width:1400px;height:720px'; document.body.appendChild(cv);
+  const ch = chMake(cv, prep, true); const img = cv.toDataURL('image/jpeg', 0.95); ch.destroy(); cv.remove();
+  const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+  const now = new Date(), p2 = n => (n < 10 ? '0' + n : n);
+  const page = () => { if (dark) { doc.setFillColor(32, 35, 37); doc.rect(0, 0, 297, 210, 'F'); doc.setTextColor(242, 241, 239); } else doc.setTextColor(20, 20, 20); };
+  page();
+  doc.setFont(undefined, 'bold'); doc.setFontSize(14); doc.text('Grafik Pemakaian Ladle Furnace - PT CERIA METALINDO PRIMA', 10, 12);
+  doc.setFont(undefined, 'normal'); doc.setFontSize(8.5);
+  doc.text('Dibuat: ' + p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes()) +
+    '   |   Rentang tanggal: ' + (val('ch_filterStart') || 'awal data') + ' s/d ' + (val('ch_filterEnd') || 'hari ini'), 10, 18);
+  doc.addImage(img, 'JPEG', 10, 22, 277, 142);
+  doc.setFontSize(8);
+  doc.text('Angka pada titik = jumlah pemakaian LF sebelum pergantian. "Brick baru" = titik mulai penggunaan brick baru (dari Note Khusus). Garis putus-putus = tren.', 10, 170);
+  doc.addPage(); page(); doc.setFont(undefined, 'bold'); doc.setFontSize(12); doc.text('Perbandingan Rata-rata Pemakaian', 10, 14);
+  const w = [58, 16, 20, 22, 24, 22, 24, 22, 38, 31], tot = w.reduce((a, b) => a + b, 0); let y = 20, x = 10;
+  doc.setFontSize(7.5); dark ? doc.setFillColor(56, 60, 64) : doc.setFillColor(230, 230, 230); doc.rect(10, y, tot, 14, 'F');
+  CH_HEAD.forEach((t, i) => { doc.text(doc.splitTextToSize(t, w[i] - 2), x + 1, y + 4); x += w[i]; });
+  y += 14; doc.setFont(undefined, 'normal'); dark ? doc.setDrawColor(74, 79, 84) : doc.setDrawColor(200);
+  chRows(prep.items).forEach(r => {
+    if (y + 7 > 200) { doc.addPage(); page(); dark ? doc.setDrawColor(74, 79, 84) : doc.setDrawColor(200); doc.setFontSize(7.5); y = 15; }
+    x = 10; r.forEach((c, i) => { doc.text(doc.splitTextToSize(String(c), w[i] - 2)[0], x + 1, y + 4.5); x += w[i]; });
+    doc.line(10, y + 7, 10 + tot, y + 7); y += 7;
+  });
+  doc.setFontSize(7.5);
+  doc.text('Siklus = satu masa pemakaian dari satu pergantian sampai pergantian berikutnya (angka = berapa kali ladle dipakai LF).', 10, y + 6);
+  doc.text('Sebelum brick baru = siklus yang memakai brick lama (berakhir pada/sebelum LOT brick baru). Sesudah brick baru = siklus yang memakai brick baru.', 10, y + 11);
+  doc.save('Grafik_Pemakaian_' + now.getFullYear() + p2(now.getMonth() + 1) + p2(now.getDate()) + '.pdf');
+}
+
+/* ---------- inisialisasi ---------- */
+(function(){const lf=$('r_ladleNo').closest('.field'),br=$('blockRefractory');lf.style.marginTop='0';lf.style.marginBottom='12px';br.insertBefore(lf,br.firstChild);})();
+buildGroupedStats();
+['lr_', 'g_', 'e_', 'eg_', 'ch_'].forEach(makeRuler);
+
+/* ---------- v3: UI lebih simpel (tab, filter lipat, toggle Mandarin) + autosave aman ---------- */
+function makeTabs(screenId, labels) {
+  const sc = $(screenId); if (!sc || sc.dataset.tabs) return; sc.dataset.tabs = 1;
+  const cards = [...sc.children].filter(c => c.classList.contains('card')); if (cards.length < 2) return;
+  const bar = document.createElement('div'); bar.className = 'tabs';
+  labels.forEach((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.innerHTML = t;
+    b.onclick = () => { cards.forEach((c, j) => c.style.display = j === i ? '' : 'none'); [...bar.children].forEach((x, j) => x.classList.toggle('on', j === i)); };
+    bar.appendChild(b);
+  });
+  cards[0].parentNode.insertBefore(bar, cards[0]); bar.children[0].click();
+}
+const ZH = t => ' <span class="zh" style="display:inline">' + t + '</span>';
+makeTabs('screen-record-refractory', ['Per Ladle' + ZH('单个钢包'), 'Semua Ladle' + ZH('所有钢包')]);
+makeTabs('screen-record-electrode', ['Per Elektrode' + ZH('单个电极'), 'Semua Elektrode' + ZH('所有电极')]);
+
+document.querySelectorAll('.filter-bar').forEach(fb => {
+  const lab = fb.querySelector('.filter-label'); if (lab) lab.remove();
+  const d = document.createElement('details'); d.className = 'fb';
+  const sm = document.createElement('summary'); d.appendChild(sm);
+  while (fb.firstChild) d.appendChild(fb.firstChild);
+  const hint = document.createElement('p'); hint.className = 'note-hint'; hint.textContent = 'Filter memengaruhi Total Pergantian dan Rata-rata. Angka "Saat Ini" tetap real-time.'; d.appendChild(hint);
+  fb.appendChild(d);
+  const upd = () => { const on = [...d.querySelectorAll('input')].some(i => i.type !== 'range' && i.value); sm.innerHTML = '🔎 Filter tanggal & kata kunci' + (on ? '<span class="fb-on">aktif</span>' : ''); };
+  d.addEventListener('change', upd); d.addEventListener('input', upd); upd();
+});
+
+(function () {
+  let off = false; try { off = localStorage.getItem('lf_zh') === 'off'; } catch (e) {}
+  const b = document.createElement('div'); b.className = 'theme-toggle'; b.id = 'zhToggle'; b.title = 'Tampilkan / sembunyikan teks Mandarin'; b.textContent = '中';
+  const cut = () => { if (off) ['screenTitle', 'screenSub'].forEach(id => { const el = $(id); el.textContent = el.textContent.split(' / ')[0]; }); };
+  const apply = () => { document.body.classList.toggle('zh-off', off); b.style.opacity = off ? .45 : 1; try { localStorage.setItem('lf_zh', off ? 'off' : 'on'); } catch (e) {} cut(); };
+  b.onclick = () => { off = !off; apply(); if (!off) { const cur = history[history.length - 1] || 'menu'; render(cur, true); } };
+  $('themeToggle').insertAdjacentElement('beforebegin', b);
+  const __r3 = render; render = function (id, isBack) { __r3(id, isBack); cut(); };
+  apply();
+})();
+
+/* autosave draft: jangan kirim bersamaan (penyebab baris draft ganda dengan No LOT sama) */
+let asBusy = false; const __as = autosaveDraft;
+autosaveDraft = async function () {
+  if (asBusy) { clearTimeout(autosaveTimer); autosaveTimer = setTimeout(autosaveDraft, 1500); return; }
+  asBusy = true; try { await __as(); } finally { asBusy = false; }
+};
+
+/* ---------- v4: kalkulator brick melayang + timeline + ladle ---------- */
+(function () {
+  const K0 = { brc5: 960, brc4: 560, extra: 0, ppp: 192, perLayer: 57, layers: 7, every: 31.5, rate: 3, eta: '2027-01-17', buffer: 0, mode: 'none', type: 'Slag Line', mass: 65, dens: 8, thick: 210, cast: 1, cmpL: 5 };
+  const K = Object.assign({}, K0); try { Object.assign(K, JSON.parse(localStorage.getItem('lf_calc') || '{}')); } catch (e) {}
+  K.today = isoD(new Date()); K.mode = K.mode || 'none';
+  let tab = 'h', prevF = 0;
+  const SAVE = () => { try { const o = Object.assign({}, K); delete o.today; localStorage.setItem('lf_calc', JSON.stringify(o)); } catch (e) {} };
+  const kd = s => { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const kAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + Math.round(n));
+  const kF = d => d ? ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear() : '-';
+  const kn = (v, p) => isFinite(v) ? String(Math.round(v * Math.pow(10, p === undefined ? 2 : p)) / Math.pow(10, p === undefined ? 2 : p)) : '-';
+  const fld = (k, l, ty) => '<label>' + l + '<small id="kl_' + k + '" style="color:var(--muted)"></small></label><input data-k="' + k + '" type="' + (ty || 'number') + '" step="any" value="' + K[k] + '">';
+  const hd = t => '<div class="kh" style="grid-column:1/-1">' + t + '</div>';
+
+  function calc() {
+    const P = K.perLayer || 57, td = kd(K.today), ed = kd(K.eta), base = K.brc5 + K.brc4;
+    const D = td && ed ? Math.round((ed - td) / 86400000) : NaN, T = D + (+K.buffer || 0);
+    if (K.mode !== 'none' && T > 0 && K.rate > 0) {
+      const S = base + K.extra;
+      if (K.mode === 'layers' && K.every > 0) K.layers = S * K.every / (P * K.rate * T);
+      else if (K.mode === 'every' && K.layers > 0 && S > 0) K.every = T * K.rate * P * K.layers / S;
+      else if (K.mode === 'rate' && K.layers > 0 && K.every > 0) K.rate = S * K.every / (P * K.layers * T);
+      else if (K.mode === 'extra' && K.layers > 0 && K.every > 0) K.extra = Math.max(0, Math.ceil(T * K.rate * P * K.layers / K.every - base));
+    }
+    const S = base + K.extra, B = P * K.layers, N = B > 0 ? S / B : NaN, cap = N * K.every, days = cap / K.rate;
+    return { P, S, B, N, cap, days, D, T, td, ed, out: td && isFinite(days) ? kAdd(td, days) : null };
+  }
+
+  /* ---- jendela melayang ---- */
+  const L1 = hd('Ladle & isi FeNi') + fld('mass', 'Massa FeNi (ton)') + fld('dens', 'Densitas (t/m³)') + fld('thick', 'Panjang brick MgO (mm)') + fld('cast', 'Layer castable dari atas (jumlah)') + fld('cmpL', 'Bandingkan dengan (layer)');
+  const H1 = hd('Stock brick') + fld('brc5', 'BRC 5 (pcs)') + fld('brc4', 'BRC 4 (pcs)') + fld('extra', 'Brick tambahan (pcs)') + fld('ppp', 'pcs per palet') +
+    hd('Perbaikan') + fld('perLayer', 'Brick per layer') + fld('layers', 'Layer diganti / perbaikan') + fld('every', 'Ganti setiap (kali pakai)') + fld('rate', 'Tapping per hari') + fld('type', 'Jenis pergantian', 'text') +
+    hd('Tanggal') + fld('today', 'Hari ini', 'date') + fld('eta', 'Brick datang (ETA)', 'date') + fld('buffer', 'Cadangan (hari setelah datang)');
+  const fab = document.createElement('button'); fab.id = 'kFab'; fab.textContent = '🧮 Kalkulator Brick'; document.body.appendChild(fab);
+  const win = document.createElement('div'); win.id = 'kWin';
+  win.innerHTML = '<div class="khead"><span>🧮 Kalkulator Brick</span><button id="kGh" title="Transparan">◐</button><button id="kBig" title="Perbesar">⛶</button><button id="kMin" title="Kecilkan">–</button><button id="kX" title="Tutup">✕</button></div>' +
+    '<div class="ktabs"><button data-t="h" class="on">Hitung</button><button data-t="t">Timeline</button><button data-t="l">Ladle</button></div><div class="kbody">' +
+    '<div id="kTh"><div class="kg">' + H1 + '</div><div class="kh">Goalseek: pilih nilai yang menyesuaikan</div>' +
+    '<select id="kMode"><option value="none">Tidak ada (hanya hitung)</option><option value="layers">Layer diganti / perbaikan</option><option value="every">Ganti setiap (kali pakai)</option><option value="extra">Brick tambahan (pcs)</option><option value="rate">Tapping per hari</option></select>' +
+    '<p class="note-hint">Nilai yang dicari terkunci (berwarna) dan dihitung agar brick bertahan sampai ETA + cadangan hari. Isian lain menjadi acuan.</p>' +
+    '<button type="button" class="rl-pre" id="kFill">Isi "ganti setiap" dari rata-rata grafik</button><div id="kOut"></div></div>' +
+    '<div id="kTt" style="display:none"></div><div id="kTl" style="display:none"><div class="kg">' + L1 + '</div><div id="kLs"></div></div></div>';
+  document.body.appendChild(win);
+  $('kMode').value = K.mode;
+  fab.onclick = () => { win.style.display = win.style.display === 'flex' ? 'none' : 'flex'; upd(); };
+  $('kX').onclick = () => win.style.display = 'none';
+  $('kMin').onclick = () => win.classList.toggle('min');
+  $('kBig').onclick = () => { win.classList.toggle('big'); upd(); };
+  $('kGh').onclick = () => win.classList.toggle('ghost');
+  win.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => {
+    tab = b.dataset.t; win.querySelectorAll('.ktabs button').forEach(x => x.classList.toggle('on', x === b));
+    $('kTh').style.display = tab === 'h' ? '' : 'none'; $('kTt').style.display = tab === 't' ? '' : 'none'; $('kTl').style.display = tab === 'l' ? '' : 'none'; upd();
+  });
+  win.addEventListener('input', e => {
+    const k = e.target.dataset.k; if (!k) return;
+    K[k] = (e.target.type === 'date' || e.target.type === 'text') ? e.target.value : (parseFloat(e.target.value) || 0); SAVE(); upd();
+  });
+  $('kMode').onchange = e => { K.mode = e.target.value; SAVE(); upd(); };
+  $('kFill').onclick = () => {
+    if (!chLast) { toast('Tampilkan grafik dulu', 'err'); return; }
+    const v = chPrepare(chLast.series).items.map(i => (i.nb && i.avgAft !== null) ? i.avgAft : i.avg).filter(x => x !== null);
+    if (!v.length) { toast('Belum ada data rata-rata', 'err'); return; }
+    K.every = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10; win.querySelector('[data-k="every"]').value = K.every; SAVE(); upd();
+  };
+  let dr = null; const hh = win.querySelector('.khead');
+  hh.addEventListener('pointerdown', e => { if (e.target.tagName === 'BUTTON' || win.classList.contains('big')) return; const r = win.getBoundingClientRect(); dr = { dx: e.clientX - r.left, dy: e.clientY - r.top }; hh.setPointerCapture(e.pointerId); });
+  hh.addEventListener('pointermove', e => { if (!dr) return; win.style.left = Math.max(0, Math.min(innerWidth - 80, e.clientX - dr.dx)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - dr.dy)) + 'px'; win.style.right = 'auto'; win.style.bottom = 'auto'; });
+  hh.addEventListener('pointerup', () => dr = null);
+  const __r5 = render; render = function (id, b) { __r5(id, b); fab.style.display = id === 'chart' ? 'block' : 'none'; if (id !== 'chart') win.style.display = 'none'; };
+
+  /* ---- hasil hitung ---- */
+  function upd() {
+    const c = calc();
+    win.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k, sv = k === K.mode; el.readOnly = sv; el.classList.toggle('solved', sv); if (sv) el.value = kn(K[k], 2); });
+    ['brc5', 'brc4', 'extra'].forEach(k => { $('kl_' + k).textContent = ' ≈ ' + kn(K[k] / K.ppp, 2) + ' palet'; });
+    if (tab === 'h') $('kOut').innerHTML = outHTML(c);
+    if (tab === 't') $('kTt').innerHTML = timeline(c);
+    if (tab === 'l') ladle();
+  }
+  function outHTML(c) {
+    let h = '<div class="kout"><div>Brick / perbaikan<b>' + kn(c.B, 1) + ' pcs</b></div><div>Jumlah perbaikan<b>' + kn(c.N) + ' ×</b></div><div>Total pemakaian tapping<b>' + kn(c.cap, 1) + ' kali</b></div><div>Bisa bertahan<b>' + kn(c.days, 1) + ' hari</b></div>' +
+      '<div>Brick habis (estimasi)<b>' + kF(c.out) + '</b></div><div>Hari sampai brick datang<b>' + (isFinite(c.D) ? c.D + ' hari' : '-') + '</b></div><div>Total stock<b>' + Math.round(c.S) + ' pcs</b></div><div>Stock ≈ palet<b>' + kn(c.S / K.ppp) + '</b></div></div>';
+    if (isFinite(c.T) && isFinite(c.days)) {
+      const diff = c.days - c.T;
+      if (diff >= -0.05) h += '<p class="ok">✔ Cukup: lebih ' + kn(diff, 1) + ' hari dari target (' + c.T + ' hari).</p>';
+      else {
+        const need = Math.ceil(c.T * K.rate * c.B / K.every - c.S);
+        h += '<p class="bad">✖ Kurang ' + kn(-diff, 1) + ' hari dari target (' + c.T + ' hari). Perlu tambahan ±' + need + ' pcs, atau layer ≤ ' + kn(c.S * K.every / (c.P * K.rate * c.T), 2) + ', atau ganti setiap ≥ ' + kn(c.T * K.rate * c.B / c.S, 1) + ' kali.</p>';
+      }
+    }
+    if (K.mode === 'layers') h += '<p class="note-hint">Pembulatan aman: ' + Math.floor(K.layers + 1e-9) + ' layer → bertahan ' + kn(c.S / (c.P * Math.floor(K.layers + 1e-9)) * K.every / K.rate, 1) + ' hari.</p>';
+    if (K.mode === 'every') h += '<p class="note-hint">Pembulatan aman: ganti setiap ' + (Math.ceil(K.every * 10) / 10) + ' kali.</p>';
+    if (K.mode === 'rate') h += '<p class="note-hint">Pembulatan aman: maks ' + (Math.floor(K.rate * 10) / 10) + ' tapping/hari.</p>';
+    return h;
+  }
+
+  /* ---- timeline ---- */
+  function timeline(c) {
+    if (!c.td || !isFinite(c.days) || !(K.every > 0 && K.rate > 0)) return '<p class="note-hint">Isi stock, tanggal dan data perbaikan dulu.</p>';
+    const X = K.every, r = K.rate, nFull = Math.min(60, Math.floor(c.N + 1e-9)), ev = [{ d: 0, t: 'Hari ini', k: 's', n: 'Stock ' + Math.round(c.S) + ' pcs' }];
+    for (let k = 1; k <= nFull; k++) ev.push({ d: k * X / r, t: 'Ganti ' + k, k: 'r', n: K.type + ' · ' + kn(K.layers, 1) + ' layer · ' + Math.round(c.B) + ' pcs · sisa ' + Math.round(c.S - k * c.B) + ' pcs' });
+    const rem = c.S - nFull * c.B, pl = Math.floor(rem / c.P + 1e-9);
+    ev.push({ d: c.days, t: 'Habis', k: 'o', n: 'Brick habis (estimasi)' + (pl > 0 ? ' · sisa ' + Math.round(rem) + ' pcs ≈ ' + pl + ' layer (parsial)' : '') });
+    if (isFinite(c.D)) ev.push({ d: c.D, t: 'Datang', k: 'e', n: 'Brick datang (ETA)' });
+    ev.sort((a, b) => a.d - b.d);
+    const W = 640, pad = 34, mx = Math.max(1, ...ev.map(e => e.d)) * 1.06, XX = d => pad + d / mx * (W - 2 * pad), col = { s: '#8b9096', r: '#fd7b41', o: '#d9573a', e: '#4da3ff' };
+    let g = '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="80" y2="80" stroke="currentColor" opacity=".4" stroke-width="2"/>';
+    for (let i = 0; i <= 5; i++) { const d = mx * i / 5; g += '<line x1="' + XX(d) + '" x2="' + XX(d) + '" y1="76" y2="84" stroke="currentColor" opacity=".35"/><text x="' + XX(d) + '" y="152" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">' + kF(kAdd(c.td, d)).slice(0, 5) + '</text>'; }
+    const o = ev.find(e => e.k === 'o'), e2 = ev.find(e => e.k === 'e');
+    if (o && e2) { const a = Math.min(o.d, e2.d), b = Math.max(o.d, e2.d); g += '<rect x="' + XX(a) + '" y="76" width="' + Math.max(1, XX(b) - XX(a)) + '" height="8" rx="4" fill="' + (o.d < e2.d ? '#d9573a' : '#3ecf8e') + '" opacity=".55"/>'; }
+    ev.forEach((e, i) => {
+      const up = i % 2 === 0, x = XX(e.d);
+      g += e.k === 'e' ? '<rect x="' + (x - 6) + '" y="74" width="12" height="12" transform="rotate(45 ' + x + ' 80)" fill="' + col.e + '"/>' : '<circle cx="' + x + '" cy="80" r="6" fill="' + col[e.k] + '"/>';
+      g += '<text x="' + x + '" y="' + (up ? 62 : 104) + '" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">' + e.t + '</text><text x="' + x + '" y="' + (up ? 50 : 117) + '" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">' + kF(kAdd(c.td, e.d)) + '</text>';
+    });
+    let msg = '';
+    if (o && e2) msg = o.d < e2.d ? '<p class="bad">Brick habis ±' + kn(e2.d - o.d, 1) + ' hari sebelum brick datang.</p>' : '<p class="ok">Brick masih cukup ±' + kn(o.d - e2.d, 1) + ' hari setelah brick datang.</p>';
+    return '<svg viewBox="0 0 ' + W + ' 160" style="width:100%;color:var(--text)">' + g + '</svg>' + msg +
+      '<table class="kt">' + ev.map(e => '<tr><td>' + kF(kAdd(c.td, e.d)) + '</td><td><b>' + e.t + '</b></td><td>' + e.n + '</td></tr>').join('') + '</table>' + (nFull >= 60 ? '<p class="note-hint">Ditampilkan 60 perbaikan pertama.</p>' : '');
+  }
+
+  /* ---- ladle ---- */
+  function ladle() {
+    const s = .095, t = +K.thick || 210, OD = 2754, cum = [0]; for (let i = 1; i <= 35; i++) cum[i] = cum[i - 1] + (i <= 21 ? 77 : 1031 / 14);
+    const H = cum[35], D = OD - 2 * t, A = Math.PI * D * D / 4e6, h = (K.mass / K.dens) / A * 1000, f = Math.min(1, Math.max(0, h / H)), cap = A * H / 1000 * K.dens;
+    let j = 1; while (j < 35 && cum[j] <= h) j++;
+    const x0 = 150, yT = 20, yF = yT + H * s, cx = x0 + 1515 * s, X = m => cx + m * s, Y = m => yF - m * s;
+    const Lm = Math.max(1, Math.floor(K.layers + 1e-9)), C = Math.max(1, Math.floor(K.cmpL)), cast = Math.min(34, Math.max(0, Math.round(K.cast))), top = 35 - cast;
+    const band = n => { const b = Math.max(1, top - n + 1); return { b, f: cum[b - 1], t: cum[top] }; };
+    let g = '<defs><pattern id="kcast" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#8a8173"/><line x1="0" y1="0" x2="0" y2="6" stroke="#5e574d" stroke-width="2"/></pattern><linearGradient id="kmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e8431f"/></linearGradient></defs>', yy = yF;
+    [[230, OD, '#b5532c'], [152, OD + 184, '#c9a97a'], [20, OD + 224, '#d8d2c0'], [50, 3030, '#6b7075']].forEach(a => { g += '<rect x="' + X(-a[1] / 2) + '" y="' + yy + '" width="' + a[1] * s + '" height="' + a[0] * s + '" fill="' + a[2] + '"/>'; yy += a[0] * s; });
+    [[1489, 1515, '#6b7075'], [1469, 1489, '#d8d2c0'], [1377, 1469, '#c9a97a'], [D / 2, 1377, '#b5532c']].forEach(a => [-1, 1].forEach(sg => { g += '<rect x="' + X(sg < 0 ? -a[1] : a[0]) + '" y="' + yT + '" width="' + (a[1] - a[0]) * s + '" height="' + H * s + '" fill="' + a[2] + '"/>'; }));
+    g += '<rect x="' + X(-D / 2) + '" y="' + yT + '" width="' + D * s + '" height="' + H * s + '" fill="url(#kmg)" style="transform-origin:50% 100%;transform-box:fill-box;transition:transform .7s;transform:scaleY(' + prevF + ')" id="kMol"/>';
+    for (let i = 0; i <= 35; i++) [-1, 1].forEach(sg => { g += '<line x1="' + X(sg < 0 ? -1377 : D / 2) + '" x2="' + X(sg < 0 ? -D / 2 : 1377) + '" y1="' + Y(cum[i]) + '" y2="' + Y(cum[i]) + '" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>'; });
+    if (cast > 0) { [-1, 1].forEach(sg => { g += '<rect x="' + X(sg < 0 ? -1377 : D / 2) + '" y="' + Y(H) + '" width="' + t * s + '" height="' + (H - cum[top]) * s + '" fill="url(#kcast)"/>'; });
+      g += '<text x="' + (X(1515) + 40) + '" y="' + (Y(H) + 10) + '" font-size="10.5" font-weight="700" fill="#b8ae9c">Castable: layer ' + (top + 1) + (cast > 1 ? '–35' : '') + ' (bukan brick)</text>'; }
+    [1, 5, 10, 15, 20, 25, 30, 35].forEach(i => { g += '<text x="' + (X(-1515) - 6) + '" y="' + (Y((cum[i - 1] + cum[i]) / 2) + 3) + '" font-size="9" text-anchor="end" fill="currentColor" opacity=".75">' + i + '</text>'; });
+    const bands = [[Lm, '#ffd84d', 0], [C, '#4da3ff', 1]]; let lastY = -99; const lab = [];
+    bands.forEach(a => {
+      const b = band(a[0]); [-1, 1].forEach(sg => { g += '<rect x="' + X(sg < 0 ? -1377 : D / 2) + '" y="' + Y(b.t) + '" width="' + t * s + '" height="' + (b.t - b.f) * s + '" fill="' + a[1] + '" opacity=".4"/>'; });
+      const bx = X(1515) + 12 + a[2] * 12; g += '<path d="M' + (bx - 4) + ' ' + Y(b.t) + 'H' + bx + 'V' + Y(b.f) + 'H' + (bx - 4) + '" fill="none" stroke="' + a[1] + '" stroke-width="2"/>';
+      let ty = Y(b.f) + 3; if (Math.abs(ty - lastY) < 13) ty = lastY + 13; lastY = ty;
+      lab.push([X(1515) + 40, ty, a[1], (top - b.b + 1) + ' layer: no.' + b.b + '–' + top + ' (' + kn(b.f / 1000) + '–' + kn(b.t / 1000) + ' m)']);
+    });
+    lab.forEach(a => { g += '<text x="' + a[0] + '" y="' + a[1] + '" font-size="10.5" font-weight="700" fill="' + a[2] + '">' + a[3] + '</text>'; });
+    const ly = Y(Math.min(h, H)); g += '<line x1="' + X(-D / 2) + '" x2="' + X(D / 2) + '" y1="' + ly + '" y2="' + ly + '" stroke="#fff" stroke-dasharray="4 3"/><text x="' + cx + '" y="' + (ly + 14) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">' + K.mass + ' t FeNi · layer ' + (h >= H ? 35 : j) + '</text>';
+    const sv = '<svg viewBox="0 0 680 350" style="width:100%;color:var(--text)">' + g + '</svg>';
+    const out = '<div class="kout"><div>Volume isi<b>' + kn(K.mass / K.dens) + ' m³</b></div><div>Diameter dalam<b>' + D + ' mm</b></div><div>Tinggi isi<b>' + Math.round(h) + ' mm</b></div><div>Sampai layer<b>' + (h >= H ? '35 (penuh)' : 'ke-' + j) + '</b></div><div>Sisa ruang ke atas<b>' + Math.max(0, Math.round(H - h)) + ' mm</b></div><div>Kapasitas maks (lining)<b>' + kn(cap, 1) + ' t</b></div></div>' + (h > H ? '<p class="bad">Isi melebihi tinggi lining!</p>' : '') + (Lm > top ? '<p class="bad">Layer diganti (' + Lm + ') melebihi layer brick yang tersedia (' + top + ').</p>' : '') + (cast > 0 && j > top ? '<p class="note-hint">Level isi sudah mencapai layer castable.</p>' : '') +
+      '<p class="note-hint">' + (cast > 0 ? 'Layer ' + (top + 1) + (cast > 1 ? '–35' : '') + ' = castable, blok layer yang diganti dihitung dari layer brick teratas (no.' + top + '). ' : '') + 'Perkiraan: lantai rata, panjang brick MgO seragam (default 210 mm), diameter luar lining 2754 mm, 35 layer setinggi 2648 mm (sesuai gambar). Tidak memperhitungkan slag, penyusutan, dan lekukan spout.</p>';
+    $('kLs').innerHTML = sv + out;
+    requestAnimationFrame(() => { const m = $('kMol'); if (m) m.style.transform = 'scaleY(' + f + ')'; }); prevF = f;
+  }
+})();
+</script>
 
 </body>
 </html>
