@@ -1991,11 +1991,14 @@ autosaveDraft = async function () {
 
 /* ---------- v4: kalkulator brick melayang + timeline + ladle ---------- */
 (function () {
-  const BR0 = [['BRC-1','Bottom','High Alumina','010FU0014917','230×150×75',1440,0],['BRC-2','Bottom','Magnesia Chrome','010FU0014918','230×150×75',2696,0],['BRC-3','Side wall','High Alumina','010FU0014976','230×114/107×90',15552,0],['BRC-4','Side wall','Magnesia Chrome','010FU0014974','210×150/136×75',560,1],['BRC-5','Side wall','Magnesia Chrome','010FU0014975','210×150/123×75',960,1],['BRC-6','Side wall','Magnesia Chrome','-','230×150/120×75',552,0]].map((a, i) => ({ id: 'b' + i, name: a[0], type: a[1], mat: a[2], code: a[3], size: a[4], soh: a[5], use: a[6], ppp: 192 }));
-  const K0 = { bricks: BR0, pMode: 'umum', spec: false, extra: 0, ppp: 192, caoKg: 300, caoPct: 50, slagCarry: 0, slagDens: 2.8, lead: 90, safety: 0, cover: 180, perLayer: 57, layers: 7, every: 31.5, rate: 3, eta: '2027-01-17', buffer: 0, mode: 'none', type: 'Slag Line', mass: 65, dens: 8, thick: 210, cast: 1, cmpL: 5 };
+  const BR0 = [['BRC-1','Bottom','High Alumina','010FU0014917','230×150×75',1440,0],['BRC-2','Bottom','Magnesia Chrome','010FU0014918','230×150×75',2696,0],['BRC-3','Side wall','High Alumina','010FU0014976','230×114/107×90',15552,0],['BRC-4','Side wall','Magnesia Chrome','010FU0014974','210×150/136×75',576,1],['BRC-5','Side wall','Magnesia Chrome','010FU0014975','210×150/123×75',960,1],['BRC-6','Side wall','Magnesia Chrome','-','230×150/120×75',552,0]].map((a, i) => ({ id: 'b' + i, name: a[0], type: a[1], mat: a[2], code: a[3], size: a[4], soh: a[5], use: a[6], ppp: 192 }));
+  const PL0 = { 'BRC-1': [180, 0], 'BRC-2': [503, 0], 'BRC-3': [1053, 0], 'BRC-4': [700, 1], 'BRC-5': [1330, 1], 'BRC-6': [0, 0] };
+  BR0.forEach(b => { b.pl = PL0[b.name][0]; b.sl = PL0[b.name][1]; b.fp = 100; });
+  const K0 = { bricks: BR0, pMode: 'umum', spec: false, extra: 0, ppp: 192, caoKg: 300, caoPct: 50, slagCarry: 0, slagDens: 2.8, lead: 90, safety: 0, cover: 240, fullHeat: 70, slagHeat: 14, slagLayers: 11, wallLayers: 33, perLayer: 57, layers: 7, every: 31.5, rate: 3, eta: '2027-01-17', buffer: 0, mode: 'none', type: 'Slag Line', mass: 65, dens: 8, thick: 210, cast: 1, cmpL: 5 };
   const K = Object.assign({}, K0); try { Object.assign(K, JSON.parse(localStorage.getItem('lf_calc') || '{}')); } catch (e) {}
   let old = {}; try { old = JSON.parse(localStorage.getItem('lf_calc') || '{}'); } catch (e) {}
   K.bricks = JSON.parse(JSON.stringify(K.bricks));
+  K.bricks.forEach(b => { if (b.pl == null) { const p = PL0[b.name] || [0, 0]; b.pl = p[0]; b.sl = p[1]; b.fp = 100; } });
   if (!old.bricks) { if (old.brc4 != null) K.bricks[3].soh = old.brc4; if (old.brc5 != null) K.bricks[4].soh = old.brc5; }
   K.today = isoD(new Date()); K.mode = K.mode || 'none';
   let tab = 'h', prevF = 0;
@@ -2046,7 +2049,7 @@ autosaveDraft = async function () {
     '<button type="button" class="rl-pre" id="kFill">Isi "ganti setiap" dari rata-rata grafik</button><div id="kOut"></div>' +
     '<div class="kh">Simpan hasil ke slot (lihat tab Slot)</div><input id="kSlotName" placeholder="Nama setting (opsional)"><div id="kSv" style="margin-top:6px"></div></div>' +
     '<div id="kTs" style="display:none"></div><div id="kTt" style="display:none"></div><div id="kTl" style="display:none"><div class="kg">' + L1 + '</div><div id="kLs"></div></div>' +
-    '<div id="kTr" style="display:none"><div class="kg">' + fld('lead', 'Lead time material baru (hari)') + fld('safety', 'Safety stock (hari pakai)') + fld('cover', 'Beli untuk cukup (hari)') + '</div><div style="margin:8px 0"><button type="button" class="rl-pre" data-lead="30">30 hr</button> <button type="button" class="rl-pre" data-lead="60">60 hr</button> <button type="button" class="rl-pre" data-lead="90">90 hr</button> <button type="button" class="rl-pre" data-lead="120">120 hr</button> <button type="button" class="rl-pre" id="kLeadEta">= ETA di tab Hitung</button></div><div id="kRo"></div></div><div id="kTc" style="display:none"></div></div>';
+    '<div id="kTr" style="display:none"><div class="kg">' + fld('lead', 'Lead time material baru (hari)') + fld('safety', 'Safety stock (hari pakai)') + fld('cover', 'Beli untuk cukup (hari)') + hd('Pola penggantian (tapping/hari dari tab Hitung)') + fld('fullHeat', 'Full relining 1 ladle setiap (heat)') + fld('slagHeat', 'Ganti slag line setiap (heat)') + fld('slagLayers', 'Layer slag line diganti') + fld('wallLayers', 'Jumlah layer brick dinding') + '</div><div style="margin:8px 0"><button type="button" class="rl-pre" data-lead="30">30 hr</button> <button type="button" class="rl-pre" data-lead="60">60 hr</button> <button type="button" class="rl-pre" data-lead="90">90 hr</button> <button type="button" class="rl-pre" data-lead="120">120 hr</button> <button type="button" class="rl-pre" id="kLeadEta">= ETA di tab Hitung</button></div><div class="kh">ROP per jenis brick (kebutuhan per ladle)</div><div id="kRr"></div><div id="kRb"></div><div class="kh">ROP keseluruhan (dari tab Hitung)</div><div id="kRo"></div></div><div id="kTc" style="display:none"></div></div>';
   document.body.appendChild(win);
   $('kMode').value = K.mode;
   fab.onclick = () => { win.style.display = win.style.display === 'flex' ? 'none' : 'flex'; upd(); };
@@ -2101,6 +2104,18 @@ autosaveDraft = async function () {
       (S <= ROP ? `<p class="bad">✖ Stock sudah di bawah ROP, perlu order sekarang.${gone < L ? ' Stock habis ±' + kn(L - gone, 0) + ' hari sebelum barang datang (jika order hari ini).' : ''}</p>` : `<p class="ok">✔ Stock di atas ROP (lebih ${Math.round(S - ROP)} pcs). Order paling lambat ${kF(ordD)} (${kn(dR, 0)} hari lagi).</p>`) +
       '<p class="note-hint">ROP = konsumsi/hari × lead time + safety stock. Konsumsi = brick per perbaikan × tapping per hari ÷ ganti setiap (kali pakai). Qty beli dibulatkan ke palet umum.</p>';
   }
+  let rKey = '';
+  const brickRate = (k, b) => { const fp = b.fp === undefined || b.fp === '' ? 100 : +b.fp, e = (+b.pl || 0) * fp / 100, r = +k.rate || 0, F = +k.fullHeat || 0, Sh = +k.slagHeat || 0, fd = F > 0 ? r / F : 0, sd = b.sl && Sh > 0 ? Math.max(0, r / Sh - fd) : 0;
+    return { e, slagQ: e / (+k.wallLayers || 33) * (+k.slagLayers || 0), d: e * fd + e / (+k.wallLayers || 33) * (+k.slagLayers || 0) * sd }; };
+  function ropBrick(c) {
+    const key = K.bricks.map(b => b.id + b.name).join();
+    if (key !== rKey) { rKey = key; $('kRb').innerHTML = '<table class="kt"><tr><th>Jenis</th><th>pcs / ladle (full)</th><th>% relining</th><th>Slag line</th><th>Lead (hr)</th></tr>' + K.bricks.map(b => `<tr><td><b>${escapeHtml(b.name)}</b></td><td><input data-b="${b.id}" data-f="pl" type="number" value="${b.pl || 0}"></td><td><input data-b="${b.id}" data-f="fp" type="number" value="${b.fp === undefined ? 100 : b.fp}"></td><td><input type="checkbox" data-b="${b.id}" data-f="sl"${b.sl ? ' checked' : ''}></td><td><input data-b="${b.id}" data-f="lead" type="number" placeholder="umum" value="${b.lead || ''}"></td></tr>`).join('') + '</table><p class="note-hint">pcs/ladle = kebutuhan brick 1 ladle full relining (data Excel Anda). Slag line dicentang = jenis ini ikut diganti saat slag line (jumlah = pcs per layer × layer slag line). % relining: turunkan untuk brick yang jarang dipakai (mis. BRC-1/BRC-3). Lead kosong = pakai lead umum. Brick tambahan: isi pcs/ladle-nya.</p>'; }
+    const rows = K.bricks.filter(b => +b.pl > 0).map(b => { const R = brickRate(K, b), d = R.d, L = +b.lead > 0 ? +b.lead : (+K.lead || 0), ROP = Math.ceil(d * (L + (+K.safety || 0))), S = +b.soh || 0, pp = effP(K, b);
+      if (!(d > 0)) return `<tr><td><b>${escapeHtml(b.name)}</b></td><td colspan="5" class="sp">konsumsi 0 (cek % relining / pola heat)</td></tr>`;
+      const gone = S / d, dR = (S - ROP) / d, low = S <= ROP, qty = Math.max(0, Math.ceil((d * (+K.cover || 0) - Math.max(0, S - d * L)) / pp) * pp);
+      return `<tr><td><b>${escapeHtml(b.name)}</b><div class="sp">${Math.round(R.e)}/ladle${b.sl ? ' · slag ' + Math.round(R.slagQ) : ''}</div></td><td>${kn(d, 2)}</td><td>${Math.round(S)}<div class="sp">bertahan ${kn(gone, 0)} hr</div><div class="sp">${kF(c.td ? kAdd(c.td, gone) : null)}</div></td><td>${ROP}<div class="sp">lead ${L} hr</div></td><td style="color:${low ? '#ff7a59' : '#3ecf8e'}">${low ? '✖ ORDER SEKARANG' : '✔ order ' + kF(c.td ? kAdd(c.td, dR) : null)}<div class="sp">beli ${qty} pcs ≈ ${kn(qty / pp, 1)} palet</div></td></tr>`; }).join('');
+    $('kRr').innerHTML = '<div style="overflow:auto"><table class="kt"><tr><th>Jenis</th><th>Pakai/hr</th><th>Stock</th><th>ROP</th><th>Status</th></tr>' + rows + '</table></div><p class="note-hint">Pakai/hr = (pcs/ladle × tapping/hari ÷ heat full relining) + (pcs slag line × kejadian slag line/hari yang tidak bersamaan dengan full relining). ROP = pakai/hr × (lead + safety). Beli = cukup ' + (+K.cover || 0) + ' hari setelah barang datang.</p>';
+  }
   function M(k) {
     const snap = Object.assign({}, K); Object.assign(K, k || snap, { mode: 'none' }); let r;
     try { const c = calc(), sl = slagCalc(geo());
@@ -2132,7 +2147,7 @@ autosaveDraft = async function () {
     else if (d.ld !== undefined) { const s = getS()[+d.ld]; if (s) { Object.assign(K, JSON.parse(JSON.stringify(s.K)), { today: K.today }); $('kMode').value = K.mode; sKey = ''; SAVE(); upd(); toast('Slot ' + (+d.ld + 1) + ' dimuat'); } }
     else if (d.dl !== undefined) { if (confirm('Hapus data slot ' + (+d.dl + 1) + '?')) { const a = getS(); a[+d.dl] = null; putS(a); sel = sel.filter(x => x !== d.dl); sv(); slots(); } }
     else if (d.del) { K.bricks = K.bricks.filter(b => b.id !== d.del); SAVE(); upd(); }
-    else if (t.id === 'kAddB') { K.bricks.push({ id: 'b' + Date.now(), name: 'Brick baru', type: '', mat: '', code: '', size: '', soh: 0, use: 0, ppp: 192, custom: 1 }); SAVE(); upd(); }
+    else if (t.id === 'kAddB') { K.bricks.push({ id: 'b' + Date.now(), name: 'Brick baru', type: '', mat: '', code: '', size: '', soh: 0, use: 0, ppp: 192, pl: 0, sl: 0, fp: 100, custom: 1 }); SAVE(); upd(); }
     else if (d.lead !== undefined) { K.lead = +d.lead; SAVE(); upd(); }
     else if (t.id === 'kLeadEta') { const c = calc(); if (isFinite(c.D)) { K.lead = c.D; SAVE(); upd(); } }
     else if (d.sel !== undefined) { if (t.checked) { sel.push(d.sel); if (sel.length > 3) sel.shift(); } else sel = sel.filter(x => x !== d.sel); slots(); }
@@ -2147,7 +2162,7 @@ autosaveDraft = async function () {
     if (tab === 't') $('kTt').innerHTML = timeline(c);
     if (tab === 'l') ladle();
     if (tab === 's') stock();
-    if (tab === 'r') $('kRo').innerHTML = ropHTML(c);
+    if (tab === 'r') { $('kRo').innerHTML = ropHTML(c); ropBrick(c); }
     if (tab === 'c') slots();
     if (tab === 'h') sv();
   }
